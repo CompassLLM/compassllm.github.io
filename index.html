@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COMPASS</title>
+    <title>CompassLLM</title>
     <link rel="icon" href="favicon.png" type="image/png">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.0/css/bulma.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -91,9 +91,15 @@
             <div class="hero-body">
                 <div class="has-text-centered">
                     <h2 class="title">
-                        COMPASS: A Chain-of-Thought Approach toward Geo-Spatial Reasoning for Popular Path Query using
-                        LLMs
+                        CompassLLM: A Multi-Agent Approach toward Geo-Spatial Reasoning for Popular Path Query
                     </h2>
+                    <p style="margin-top: 1rem; font-size: 1.1rem; color: #2a5d2a; font-weight: 600;">
+                        <strong>ACL 2026 Findings</strong>
+                    </p>
+                    <div style="margin-top: 1rem;">
+                        <a href="https://arxiv.org/abs/2510.07516" target="_blank" class="button is-link" style="margin: 0.5rem;">arXiv</a>
+                        <a href="https://arxiv.org/pdf/2510.07516" target="_blank" class="button is-info" style="margin: 0.5rem;">PDF</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -114,52 +120,55 @@
 
             <hr>
             <p class="has-text-justified">
-                Geo-spatial reasoning problems, such as identifying popular paths from historical trajectory data, are
+                <strong>Abstract:</strong> Geo-spatial reasoning problems, such as identifying popular paths from historical trajectory data, are
                 challenging due to the complexity and limitations of traditional algorithms and machine learning
                 methods.
                 These approaches often fail when synthesizing novel paths under user-defined constraints or sparse data.
                 We
-                introduce COMPASS, a novel framework that intelligently leverages the reasoning capabilities of Large
-                Language Models (LLMs) for complex geo-spatial tasks. COMPASS employs a two-stage approach: a "Search"
+                introduce <strong>CompassLLM</strong>, a novel multi-agent framework that intelligently leverages the reasoning capabilities of Large
+                Language Models (LLMs) for complex geo-spatial tasks. CompassLLM employs a two-stage approach: a <strong>SEARCH</strong>
                 stage
-                that identifies popular paths, and a "Generate" stage that synthesizes new paths, both harnessing LLMs'
+                that identifies popular paths from existing trajectories, and a <strong>GENERATE</strong> stage that synthesizes new paths when direct routes don't exist, both harnessing LLMs'
                 ability to understand and reason about spatial relationships, constraints, and graph structures from
-                historical data. Extensive experiments on real and synthetic datasets show that COMPASS not only
+                historical data. Extensive experiments on real-world and synthetic datasets demonstrate that CompassLLM not only
                 performs
-                well in standard comparisons, it excels where traditional methods fail, especially in generating novel
+                competitively in standard comparisons, but excels where traditional methods fail, especially in generating novel
                 paths
-                and responding with user defined constraints. We will open-source the implementation of COMPASS.
+                and adapting to user-defined constraints without requiring retraining.
+            </p>
+            <p class="has-text-justified" style="margin-top: 1rem;">
+                <strong>Submitted:</strong> October 2025 | <strong>Accepted:</strong> ACL 2026 Findings
             </p>
 
             <h2 class="title is-2 has-text-centered">Introduction</h2>
             <p class="has-text-justified">
-                Finding the best routes in a city or any other area with a lot of movement is a complex problem. Traditional methods often struggle to find new and efficient paths, especially when there are many constraints or not enough data. This is where COMPASS comes in. COMPASS is a new system that uses Large Language Models (LLMs) to solve these complex geo-spatial problems. It works in two stages: first, it searches for the most popular existing paths, and if it can't find a suitable one, it generates a new path. This allows COMPASS to be very flexible and powerful, even in situations where other methods fail.
+                Finding the most popular routes in a city or region—known as the <em>popular path query</em> problem—is a fundamental challenge in geo-spatial reasoning with important applications in urban planning, navigation optimization, and travel recommendations. Traditional methods often struggle to find new and efficient paths, especially when there are many constraints or insufficient data. This is where <strong>CompassLLM</strong> comes in. CompassLLM is a novel multi-agent framework that uses Large Language Models (LLMs) to solve these complex geo-spatial problems. It works in two stages: first, it searches for the most popular existing paths, and if it can't find a suitable one, it generates a new path by intelligently combining sub-trajectories. This allows CompassLLM to be highly flexible and powerful, even in situations where traditional methods fail.
             </p>
             <div class="has-text-centered">
-                <img src="images/figure1.png" alt="COMPASS Workflow Example" style="width: 75%;">
+                <img src="images/figure1.png" alt="CompassLLM Workflow Example" style="width: 75%;">
             </div>
             <p class="has-text-justified">
-                For example, as shown in the figure above, if we want to find the most popular path from point B to point I, COMPASS will first look for existing paths. If it can't find a direct path, it will break down the existing trajectories into smaller pieces and combine them to create a new path. In this case, it combines the sub-trajectories BC, CDF, and FI to create the new path BCDFI.
+                For example, as shown in the figure above, if we want to find the most popular path from point B to point I, CompassLLM will first look for existing paths in the historical trajectory data. If it can't find a direct path, it will break down the existing trajectories into smaller sub-trajectories and intelligently combine them to create a new path. In this case, it combines the sub-trajectories BC, CDF, and FI to create the new path BCDFI.
             </p>
             <p class="has-text-justified">
-                The problem of finding the most popular path is not as simple as it sounds. It's what's known as an NP-hard problem, which means that it's very difficult to solve perfectly, especially as the number of locations and paths increases. Existing solutions often struggle with the large amount of data and the many different factors that need to be taken into account, such as path length and user preferences. This is why we need a more flexible and robust solution like COMPASS.
+                The popular path query problem is NP-hard, which means that it's computationally difficult to solve optimally, especially as the number of locations and paths increases. Existing solutions often struggle with the large amount of data and the many different factors that need to be taken into account, such as path length, popularity scores, and user-defined constraints. This is why we need a more flexible and robust solution like CompassLLM.
             </p>
             <p class="has-text-justified">
-                LLMs are very good at understanding and reasoning about complex information, which makes them perfect for this kind of task. They can process a large amount of text and data to find the best solution, and they can adapt to new situations without needing to be retrained. This is a huge advantage over traditional machine learning models, which often require a lot of time and data to be trained.
+                LLMs excel at understanding and reasoning about complex information, making them well-suited for this task. They can process large amounts of trajectory data to identify patterns and optimal solutions, and they can adapt to new scenarios without requiring retraining. This is a significant advantage over traditional machine learning models, which often require extensive training data and cannot generalize to novel path generation tasks.
             </p>
 
-            <h2 class="title is-2 has-text-centered">COMPASS Overview</h2>
+            <h2 class="title is-2 has-text-centered">CompassLLM Framework Overview</h2>
             <p class="has-text-justified">
-                COMPASS operates in two phases: SEARCH and GENERATE. The figure below provides a high-level overview of the entire pipeline.
+                CompassLLM operates in two phases: <strong>SEARCH</strong> and <strong>GENERATE</strong>. The figure below provides a high-level overview of the entire multi-agent pipeline.
             </p>
             <div class="has-text-centered" style="margin-top: 2rem;">
-                <img src="images/framework_overview.png" alt="COMPASS Framework Overview" style="width: 75%;">
+                <img src="images/framework_overview.png" alt="CompassLLM Framework Overview" style="width: 75%;">
             </div>
             <p class="has-text-justified">
-                The SEARCH phase is responsible for finding the best path when a direct path exists in the historical data. It does this by first calculating a popularity score for each Point of Interest (POI) based on how frequently it appears in the trajectories. Then, it ranks the POIs by their popularity and identifies all the paths that connect the source and destination. Finally, it evaluates each path based on its popularity and length, and returns the best one.
+                The <strong>SEARCH</strong> phase is responsible for finding the best path when a direct path exists in the historical trajectory data. It does this by first calculating a popularity score for each Point of Interest (POI) based on how frequently it appears in the trajectories. Then, it ranks the POIs by their popularity and identifies all the candidate paths that connect the source and destination. Finally, it evaluates each path based on its popularity score and length, and returns the optimal one using LLM-based reasoning.
             </p>
             <p class="has-text-justified">
-                The GENERATE phase is used when no direct path exists between the source and destination. In this case, COMPASS will generate a new path by combining the most frequently used edges from the historical data. It then scores each of the generated paths and returns the one with the highest score. The image below shows an example of how the SEARCH and GENERATE phases work in practice.
+                The <strong>GENERATE</strong> phase is activated when no direct path exists between the source and destination. In this case, CompassLLM generates a new path by intelligently combining the most frequently used edges from the historical data. The LLM agent scores each of the generated candidate paths and returns the one with the highest score. The image below shows an example of how the SEARCH and GENERATE phases work in practice.
             </p>
             <div id="figure4-section" class="has-text-centered"
                 style="margin-top: 2rem; max-width: 75%; margin-left: auto; margin-right: auto;">
@@ -174,22 +183,22 @@
                 </div>
             </div>
             <p class="has-text-justified" style="max-width: 100%; margin: 0.5rem auto;">
-                    In the search problem on the left, there are three historical routes, and the goal is to find the best path from p3 to p6. Since a path already exists, the SEARCH phase is used to find the best one. In the generate problem on the right, there is no direct path from p3 to p8, so the GENERATE phase is used to create a new path.
+                    In the SEARCH problem on the left, there are three historical routes, and the goal is to find the best path from p3 to p6. Since a direct path already exists in the historical data, the SEARCH phase is used to find the optimal one. In the GENERATE problem on the right, there is no direct path from p3 to p8 in the historical trajectories, so the GENERATE phase is activated to synthesize a new path by combining sub-trajectories.
                 </p>
 
             <h2 class="title is-2 has-text-centered">Experiments</h2>
             <p class="has-text-justified">
-                To evaluate the performance of COMPASS, we tested it on both real-world and synthetic datasets. The real-world datasets include geo-tagged Flickr traces from Edinburgh, Toronto, and Melbourne, as well as trip data from four theme parks. The synthetic datasets were generated to have a more balanced and diverse set of paths, which helps to test the system in a wider range of scenarios.
+                To evaluate the performance of CompassLLM, we conducted extensive experiments on both real-world and synthetic datasets. The real-world datasets include geo-tagged Flickr traces from Edinburgh, Toronto, and Melbourne, as well as trip data from four theme parks (Disneyland, Disney's Hollywood Studios, Epcot, and Disney's California Adventure). The synthetic datasets were generated to have a more balanced and diverse set of paths with varying numbers of POIs and trajectories, which helps to test the system's robustness across different spatial configurations.
             </p>
             <p class="has-text-justified">
-                We compared COMPASS to a variety of other methods, including traditional machine learning models, deep learning models, and other LLM-based models. This allowed us to get a comprehensive view of how COMPASS performs in comparison to the state-of-the-art.
+                We compared CompassLLM to a variety of baseline methods, including traditional machine learning models (Markov, NASR), deep learning models (DeepAltTrip-LSTM, DeepAltTrip-Samp, NeuroMLR), and other LLM-based approaches (Direct Zero-Shot, CoT, Self-Consistency, APE, ReAct, Reflexion, LLM A*). This comprehensive comparison allows us to evaluate how CompassLLM performs against state-of-the-art methods across different model architectures and paradigms.
             </p>
 
             <h2 class="title is-2 has-text-centered">Results</h2>
             <div class="content">
-                <h3 class="title is-3 has-text-centered">Performance of COMPASS</h3>
+                <h3 class="title is-3 has-text-centered">Performance of CompassLLM</h3>
                 <p class="has-text-justified">
-                    The performance of COMPASS was evaluated across multiple datasets, and the results highlight its effectiveness in retrieving optimal paths. When we look at the F1 score comparison table below, we can see that LLM-based methods consistently outperform traditional machine learning and deep learning methods in the SEARCH phase. COMPASS, by efficiently leveraging historical data and retrieving high-quality paths, gained better F1 scores compared to standard approaches such as Markov models, NASR, and deep learning-based baselines, and even other LLM-based methods. As GPT o3 Mini is a reasoning model, it has a overall better performance over GPT 4o and Llama 3.1 8b. In the GENERATE phase, deep learning models like NeuroMLR achieve almost similar reachability scores as COMPASS, as seen in the Reachability Comparison table. However, this comes at the cost of requiring significant retraining on new data, limiting their adaptability in dynamic environments. In contrast, COMPASS maintains competitive reachability performance while offering a more practical and scalable solution. The ability of COMPASS to operate without extensive retraining makes it well-suited for real-time applications where rapid adaptation to new conditions is crucial. Switching to synthetic data to analyze COMPASS’s behavior across different spatial configurations, we observe similar findings, as shown in the synthetic data evaluation figure. APE and COMPASS are consistent with their performance. COMPASS, however, remains robust even as the number of Points of Interest (POIs) and trajectories increases, ensuring reliable performance across diverse spatial environments.
+                    The performance of CompassLLM was evaluated across multiple datasets, and the results highlight its effectiveness in retrieving optimal paths. When we look at the F1 score comparison table below, we can see that LLM-based methods consistently outperform traditional machine learning and deep learning methods in the SEARCH phase. CompassLLM, by efficiently leveraging historical data and retrieving high-quality paths, achieves better F1 scores compared to standard approaches such as Markov models, NASR, and deep learning-based baselines, and even other LLM-based methods. As GPT o3 Mini is a reasoning model, it has overall better performance over GPT 4o and Llama 3.1 8b. In the GENERATE phase, deep learning models like NeuroMLR achieve almost similar reachability scores as CompassLLM, as seen in the Reachability Comparison table. However, this comes at the cost of requiring significant retraining on new data, limiting their adaptability in dynamic environments. In contrast, CompassLLM maintains competitive reachability performance while offering a more practical and scalable solution. The ability of CompassLLM to operate without extensive retraining makes it well-suited for real-time applications where rapid adaptation to new conditions is crucial. Switching to synthetic data to analyze CompassLLM's behavior across different spatial configurations, we observe similar findings, as shown in the synthetic data evaluation figure. APE and CompassLLM are consistent with their performance. CompassLLM, however, remains robust even as the number of Points of Interest (POIs) and trajectories increases, ensuring reliable performance across diverse spatial environments.
                 </p>
                 <h3 class="title is-3 has-text-centered">Synthetic Data Evaluation</h3>
                 <p class="has-text-justified">
@@ -374,7 +383,7 @@
                                 <td>0.51</td>
                             </tr>
                             <tr class="compass-row">
-                                <td>COMPASS SEARCH</td>
+                                <td>CompassLLM SEARCH</td>
                                 <td>0.75</td>
                                 <td>0.69</td>
                                 <td>0.71</td>
@@ -465,7 +474,7 @@
                                 <td>0.54</td>
                             </tr>
                             <tr class="compass-row">
-                                <td>COMPASS SEARCH</td>
+                                <td>CompassLLM SEARCH</td>
                                 <td>0.80</td>
                                 <td>0.73</td>
                                 <td class="first-best">0.74</td>
@@ -556,7 +565,7 @@
                                 <td class="second-best">0.77</td>
                             </tr>
                             <tr class="compass-row">
-                                <td>COMPASS SEARCH</td>
+                                <td>CompassLLM SEARCH</td>
                                 <td class="first-best">0.84</td>
                                 <td class="first-best">0.79</td>
                                 <td class="second-best">0.73</td>
@@ -645,7 +654,7 @@
                                 <td>0.70</td>
                             </tr>
                             <tr class="compass-row">
-                                <td>COMPASS GENERATE</td>
+                                <td>CompassLLM GENERATE</td>
                                 <td>0.72</td>
                                 <td>0.78</td>
                                 <td>0.61</td>
@@ -704,7 +713,7 @@
                                 <td>0.85</td>
                             </tr>
                             <tr class="compass-row">
-                                <td>COMPASS GENERATE</td>
+                                <td>CompassLLM GENERATE</td>
                                 <td>0.84</td>
                                 <td>0.91</td>
                                 <td class="first-best">0.96</td>
@@ -763,7 +772,7 @@
                                 <td>0.66</td>
                             </tr>
                             <tr class="compass-row">
-                                <td>COMPASS GENERATE</td>
+                                <td>CompassLLM GENERATE</td>
                                 <td class="first-best">0.95</td>
                                 <td class="second-best">0.94</td>
                                 <td class="second-best">0.95</td>
@@ -815,7 +824,7 @@
                                 <td class="first-best">11.4k</td>
                             </tr>
                             <tr>
-                                <td>COMPASS</td>
+                                <td>CompassLLM</td>
                                 <td class="first-best">2.6k</td>
                                 <td class="first-best">4.2k</td>
                                 <td class="second-best">5.7k</td>
@@ -849,7 +858,7 @@
                                 <td class="first-best">14.43</td>
                             </tr>
                             <tr>
-                                <td>COMPASS</td>
+                                <td>CompassLLM</td>
                                 <td class="second-best">7.19</td>
                                 <td class="second-best">11.59</td>
                                 <td class="second-best">15.49</td>
