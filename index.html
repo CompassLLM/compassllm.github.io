@@ -99,6 +99,7 @@
                     <div style="margin-top: 1rem;">
                         <a href="https://arxiv.org/abs/2510.07516" target="_blank" class="button is-link" style="margin: 0.5rem;">arXiv</a>
                         <a href="https://arxiv.org/pdf/2510.07516" target="_blank" class="button is-info" style="margin: 0.5rem;">PDF</a>
+                        <a href="https://niananto.com" target="_blank" class="button is-primary" style="margin: 0.5rem;">Get in touch</a>
                     </div>
                 </div>
             </div>
@@ -136,16 +137,13 @@
                 paths
                 and adapting to user-defined constraints without requiring retraining.
             </p>
-            <p class="has-text-justified" style="margin-top: 1rem;">
-                <strong>Submitted:</strong> October 2025 | <strong>Accepted:</strong> ACL 2026 Findings
-            </p>
 
             <h2 class="title is-2 has-text-centered">Introduction</h2>
             <p class="has-text-justified">
                 Finding the most popular routes in a city or region—known as the <em>popular path query</em> problem—is a fundamental challenge in geo-spatial reasoning with important applications in urban planning, navigation optimization, and travel recommendations. Traditional methods often struggle to find new and efficient paths, especially when there are many constraints or insufficient data. This is where <strong>CompassLLM</strong> comes in. CompassLLM is a novel multi-agent framework that uses Large Language Models (LLMs) to solve these complex geo-spatial problems. It works in two stages: first, it searches for the most popular existing paths, and if it can't find a suitable one, it generates a new path by intelligently combining sub-trajectories. This allows CompassLLM to be highly flexible and powerful, even in situations where traditional methods fail.
             </p>
             <div class="has-text-centered">
-                <img src="images/figure1.png" alt="CompassLLM Workflow Example" style="width: 75%;">
+                <img src="images/ExampleofGeneration4.png" alt="CompassLLM Workflow Example" style="width: 75%;">
             </div>
             <p class="has-text-justified">
                 For example, as shown in the figure above, if we want to find the most popular path from point B to point I, CompassLLM will first look for existing paths in the historical trajectory data. If it can't find a direct path, it will break down the existing trajectories into smaller sub-trajectories and intelligently combine them to create a new path. In this case, it combines the sub-trajectories BC, CDF, and FI to create the new path BCDFI.
@@ -162,7 +160,7 @@
                 CompassLLM operates in two phases: <strong>SEARCH</strong> and <strong>GENERATE</strong>. The figure below provides a high-level overview of the entire multi-agent pipeline.
             </p>
             <div class="has-text-centered" style="margin-top: 2rem;">
-                <img src="images/framework_overview.png" alt="CompassLLM Framework Overview" style="width: 75%;">
+                <img src="images/MainDiagramFinal-agent4.png" alt="CompassLLM Framework Overview" style="width: 75%;">
             </div>
             <p class="has-text-justified">
                 The <strong>SEARCH</strong> phase is responsible for finding the best path when a direct path exists in the historical trajectory data. It does this by first calculating a popularity score for each Point of Interest (POI) based on how frequently it appears in the trajectories. Then, it ranks the POIs by their popularity and identifies all the candidate paths that connect the source and destination. Finally, it evaluates each path based on its popularity score and length, and returns the optimal one using LLM-based reasoning.
